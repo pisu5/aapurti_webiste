@@ -103,7 +103,7 @@ export default function PrivacyPolicy() {
             Transparency and responsible handling of employee information.
           </p>
           <p className="mt-5 text-sm text-emerald-200">
-            Effective date: [INSERT PUBLICATION DATE]
+            Effective date: 14-11-2026
           </p>
         </div>
       </header>
@@ -161,9 +161,9 @@ export default function PrivacyPolicy() {
 
               {section.title === "10. Contact Us" && (
                 <div className="mt-4 space-y-2 text-slate-600">
-                  <p><strong>Organization:</strong> [LEGAL ORGANIZATION NAME]</p>
-                  <p><strong>Email:</strong> [PRIVACY CONTACT EMAIL]</p>
-                  <p><strong>Address:</strong> [BUSINESS ADDRESS]</p>
+                  <p><strong>Organization:</strong> Aapurti Agrinusiness System Pvt Ltd</p>
+                  <p><strong>Email:</strong>services@aapurti.in</p>
+                  <p><strong>Address:</strong> Global Apartment Gwalior, City Centre</p>
                 </div>
               )}
             </section>
