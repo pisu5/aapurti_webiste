@@ -30,32 +30,26 @@ function App() {
     <Routes>
       {/* Publicly accessible Privacy Policy page */}
       <Route path="/privacy" element={<PrivacyPolicy />} />
-
-      {/* 
-        All other routes display the Maintenance Page.
-
-        Original website routes are temporarily disabled:
-
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/features" element={<Featured />} />
-        <Route path="/newsletter" element={<NewsletterSubscribe />} />
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/blogs" element={<Blogs />} />
-
-        <Route path="/services" element={<ServicesLayout />}>
-          <Route index element={<ServicesHome />} />
-          <Route path="crop-surveys" element={<CropSurveyService />} />
-          <Route path="cce" element={<CropCuttingExperiment />} />
-          <Route path="pmfby-qc" element={<QC />} />
-          <Route path="crop-health" element={<CropHealthMonitoring />} />
-        </Route>
-
-        <Route path="/business" element={<BusinessTillDate />} />
+      All other routes display the Maintenance Page. Original website routes are
+      temporarily disabled:
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/features" element={<Featured />} />
+      <Route path="/newsletter" element={<NewsletterSubscribe />} />
+      <Route path="/careers" element={<Careers />} />
+      <Route path="/blogs" element={<Blogs />} />
+      <Route path="/services" element={<ServicesLayout />}>
+        <Route index element={<ServicesHome />} />
+        <Route path="crop-surveys" element={<CropSurveyService />} />
+        <Route path="cce" element={<CropCuttingExperiment />} />
+        <Route path="pmfby-qc" element={<QC />} />
+        <Route path="crop-health" element={<CropHealthMonitoring />} />
+      </Route>
+      <Route path="/business" element={<BusinessTillDate />} />
+      {/* Default route: Maintenance Page
+       <Route path="*" element={<MaintenancePage />} />
+      
       */}
-
-      {/* Default route: Maintenance Page */}
-      <Route path="*" element={<MaintenancePage />} />
     </Routes>
   );
 }
