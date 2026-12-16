@@ -1,9 +1,18 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite' // <-- ADD THIS LINE
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(),
-  tailwindcss()] // <-- 2. ADD THE PLUGIN
-})
+  plugins: [react(), tailwindcss()],
+
+  server: {
+    port: 5174,
+    proxy: {
+      "/api": {
+        target: "https://aapurti-backend-590293898714.asia-southeast1.run.app",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
+});

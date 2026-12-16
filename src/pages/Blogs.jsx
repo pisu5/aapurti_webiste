@@ -80,7 +80,6 @@ const Blogs = () => {
     return (
       <div className="min-h-screen bg-gray-50 py-10 px-4">
         <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-md overflow-hidden">
-
           {/* Cover Image */}
           {selectedBlog.coverImage && (
             <img
@@ -91,7 +90,6 @@ const Blogs = () => {
           )}
 
           <div className="p-8">
-
             <button
               onClick={backToBlogs}
               className="mb-6 px-4 py-2 bg-black text-white rounded-xl hover:opacity-90 transition"
@@ -111,12 +109,9 @@ const Blogs = () => {
 
             {/* Meta */}
             <div className="flex flex-wrap items-center gap-5 text-gray-500 text-sm mb-6">
-
               <div className="flex items-center gap-2">
                 <CalendarDays size={16} />
-                {new Date(
-                  selectedBlog.createdAt || Date.now()
-                ).toDateString()}
+                {new Date(selectedBlog.createdAt || Date.now()).toDateString()}
               </div>
 
               <div className="flex items-center gap-2">
@@ -154,9 +149,7 @@ const Blogs = () => {
   // All Blogs List
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4">
-
       <div className="max-w-7xl mx-auto">
-
         {/* Heading */}
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
@@ -175,26 +168,21 @@ const Blogs = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
             {blogs.map((blog) => (
               <div
                 key={blog._id}
                 className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100"
               >
-
                 {/* Cover */}
                 {blog.coverImage && (
                   <img
                     src={blog.coverImage}
-                    alt={
-                      blog.featuredImageAlt || blog.title
-                    }
+                    alt={blog.featuredImageAlt || blog.title}
                     className="w-full h-56 object-cover"
                   />
                 )}
 
                 <div className="p-6">
-
                   {/* Category */}
                   <span className="inline-block bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
                     {blog.category || "General"}
@@ -213,26 +201,21 @@ const Blogs = () => {
                   {/* Tags */}
                   {blog.tags && (
                     <div className="flex flex-wrap gap-2 mb-5">
-                      {blog.tags
-                        .split(",")
-                        .map((tag, index) => (
-                          <span
-                            key={index}
-                            className="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full"
-                          >
-                            #{tag.trim()}
-                          </span>
-                        ))}
+                      {blog.tags.split(",").map((tag, index) => (
+                        <span
+                          key={index}
+                          className="bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full"
+                        >
+                          #{tag.trim()}
+                        </span>
+                      ))}
                     </div>
                   )}
 
                   {/* Footer */}
                   <div className="flex items-center justify-between">
-
                     <span className="text-sm text-gray-400">
-                      {new Date(
-                        blog.createdAt || Date.now()
-                      ).toDateString()}
+                      {new Date(blog.createdAt || Date.now()).toDateString()}
                     </span>
 
                     <button

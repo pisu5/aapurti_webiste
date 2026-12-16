@@ -11,25 +11,28 @@ import EnterpriseCTA from "../components/CTA";
 import WhyChooseUs from "../components/WhyChooseUs";
 import IndiaMap from "../components/IndianMap";
 import ContactForm from "../components/CTA";
+import Responsibility from "../components/Responsibility";
+import OrgChart from "../components/OrgChart";
 
 const HomePage = () => {
-    return (
-        <div>
-            <Navbar />
-            <VideoHeroSection />
-            <Metric />
-            <Services />
-            <ContactForm />
-            <ClientPartners />
-            <WhyChooseUs />
-            {/* <SurveySummaryChart /> */}
-            <FieldIntelligenceSection />
-            {/* <About /> */}
-            {/* <IndiaMap /> */}
+  return (
+    <div>
+      <Navbar />
+      <VideoHeroSection />
+      <Metric />
+      <Services />
+      <ContactForm />
+      <ClientPartners />
+      <Responsibility />
+      <WhyChooseUs />
+      {/* <SurveySummaryChart /> */}
+      <FieldIntelligenceSection />
+      <OrgChart />
+      {/* <About /> */}
+      {/* <IndiaMap /> */}
 
-
-            <ModernProfessionalFooter />
-        </div>
-    )
-}
+      <ModernProfessionalFooter />
+    </div>
+  );
+};
 export default HomePage;

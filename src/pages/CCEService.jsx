@@ -14,7 +14,7 @@ import {
   GpsFixed,
   PhotoCamera,
   Scale,
-  VerifiedUser
+  VerifiedUser,
 } from "@mui/icons-material";
 import { COLORS } from "../styles/colors";
 
@@ -60,7 +60,6 @@ const STEPS = [
 export default function CropCuttingExperiment() {
   return (
     <Box sx={{ backgroundColor: COLORS.surface }}>
-
       {/* ================= HERO SECTION ================= */}
       <Box
         sx={{
@@ -74,7 +73,11 @@ export default function CropCuttingExperiment() {
             <Grid item xs={12} md={7}>
               <Typography
                 variant="overline"
-                sx={{ color: COLORS.accentPrimary, fontWeight: 700, letterSpacing: 1.2 }}
+                sx={{
+                  color: COLORS.accentPrimary,
+                  fontWeight: 700,
+                  letterSpacing: 1.2,
+                }}
               >
                 Crop Cutting Experiments Cowitness
               </Typography>
@@ -87,7 +90,10 @@ export default function CropCuttingExperiment() {
                   color: COLORS.textPrimary,
                 }}
               >
-                Digitized, co-witnessed CCE execution with <span style={{ color: COLORS.accentPrimary }}>complete audit trails.</span>
+                Digitized, co-witnessed CCE execution with{" "}
+                <span style={{ color: COLORS.accentPrimary }}>
+                  complete audit trails.
+                </span>
               </Typography>
 
               <Typography
@@ -99,12 +105,18 @@ export default function CropCuttingExperiment() {
                   maxWidth: 600,
                 }}
               >
-                Transform traditional CCE execution with our proprietary Android app featuring guided workflows,
-                automatic GPS capture, photo/video documentation, and seamless offline-to-online synchronization.
-                Every experiment is geo-referenced, co-witnessed, and audit-ready.
+                Transform traditional CCE execution with our proprietary Android
+                app featuring guided workflows, automatic GPS capture,
+                photo/video documentation, and seamless offline-to-online
+                synchronization. Every experiment is geo-referenced,
+                co-witnessed, and audit-ready.
               </Typography>
 
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mt: 5 }}>
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={2}
+                sx={{ mt: 5 }}
+              >
                 <Button
                   variant="contained"
                   size="large"
@@ -124,7 +136,12 @@ export default function CropCuttingExperiment() {
                 <Button
                   variant="outlined"
                   size="large"
-                  sx={{ px: 4, borderRadius: 2, textTransform: "none", fontSize: 16 }}
+                  sx={{
+                    px: 4,
+                    borderRadius: 2,
+                    textTransform: "none",
+                    fontSize: 16,
+                  }}
                 >
                   View Case Studies
                 </Button>
@@ -139,7 +156,10 @@ export default function CropCuttingExperiment() {
       </Box>
 
       {/* ================= STATS BAR ================= */}
-      <Container maxWidth="lg" sx={{ mt: -5, position: "relative", zIndex: 10 }}>
+      <Container
+        maxWidth="lg"
+        sx={{ mt: -5, position: "relative", zIndex: 10 }}
+      >
         <Paper
           elevation={4}
           sx={{
@@ -153,10 +173,23 @@ export default function CropCuttingExperiment() {
         >
           {STATS.map((stat, i) => (
             <Box key={i}>
-              <Typography sx={{ fontSize: { xs: 24, md: 32 }, fontWeight: 800, color: COLORS.accentPrimary }}>
+              <Typography
+                sx={{
+                  fontSize: { xs: 24, md: 32 },
+                  fontWeight: 800,
+                  color: COLORS.accentPrimary,
+                }}
+              >
                 {stat.value}
               </Typography>
-              <Typography sx={{ fontSize: 14, color: COLORS.textSecondary, fontWeight: 500, textTransform: "uppercase" }}>
+              <Typography
+                sx={{
+                  fontSize: 14,
+                  color: COLORS.textSecondary,
+                  fontWeight: 500,
+                  textTransform: "uppercase",
+                }}
+              >
                 {stat.label}
               </Typography>
             </Box>
@@ -170,9 +203,11 @@ export default function CropCuttingExperiment() {
           <Typography sx={{ fontSize: 32, fontWeight: 800, mb: 2 }}>
             The Cowitnessed Workflow
           </Typography>
-          <Typography sx={{ color: COLORS.textSecondary, maxWidth: 600, mx: "auto" }}>
-            Our end-to-end digital process ensures that yield estimation is transparent,
-            verifiable, and delivered faster for crop insurance.
+          <Typography
+            sx={{ color: COLORS.textSecondary, maxWidth: 600, mx: "auto" }}
+          >
+            Our end-to-end digital process ensures that yield estimation is
+            transparent, verifiable, and delivered faster for crop insurance.
           </Typography>
         </Box>
 
@@ -190,15 +225,21 @@ export default function CropCuttingExperiment() {
         <Container maxWidth="lg">
           <Grid container spacing={8} alignItems="center">
             <Grid item xs={12} md={6}>
-              <Box component="img" src={cce} sx={{ width: "100%", borderRadius: 4, boxShadow: 10 }} />
+              <Box
+                component="img"
+                src={cce}
+                sx={{ width: "100%", borderRadius: 4, boxShadow: 10 }}
+              />
             </Grid>
             <Grid item xs={12} md={6}>
               <Typography sx={{ fontSize: 32, fontWeight: 800, mb: 3 }}>
                 Actionable Yield Intelligence
               </Typography>
-              <Typography sx={{ color: COLORS.textSecondary, mb: 4, fontSize: 17 }}>
-                We provide insurers and government bodies with the raw data and validated
-                evidence needed to settle claims with confidence.
+              <Typography
+                sx={{ color: COLORS.textSecondary, mb: 4, fontSize: 17 }}
+              >
+                We provide insurers and government bodies with the raw data and
+                validated evidence needed to settle claims with confidence.
               </Typography>
 
               <Stack spacing={2.5}>
@@ -206,11 +247,33 @@ export default function CropCuttingExperiment() {
                   "Structured CCE datasets (CSV / API Integration)",
                   "Tamper-proof Geo-tagged image & video evidence",
                   "Exception alerts & Supervisor approval logs",
-                  "Comprehensive audit trails for PMFBY compliance"
+                  "Comprehensive audit trails for PMFBY compliance",
                 ].map((item, i) => (
-                  <Stack key={i} direction="row" spacing={2} alignItems="center">
-                    <Box sx={{ width: 20, height: 20, borderRadius: "50%", backgroundColor: COLORS.brandGreen, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <Box sx={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#fff" }} />
+                  <Stack
+                    key={i}
+                    direction="row"
+                    spacing={2}
+                    alignItems="center"
+                  >
+                    <Box
+                      sx={{
+                        width: 20,
+                        height: 20,
+                        borderRadius: "50%",
+                        backgroundColor: COLORS.brandGreen,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: 8,
+                          height: 8,
+                          borderRadius: "50%",
+                          backgroundColor: "#fff",
+                        }}
+                      />
                     </Box>
                     <Typography sx={{ fontWeight: 500 }}>{item}</Typography>
                   </Stack>
@@ -268,7 +331,11 @@ function HeroImage({ src }) {
           boxShadow: "0 30px 60px rgba(0,0,0,0.15)",
         }}
       >
-        <img src={src} alt="CCE" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <img
+          src={src}
+          alt="CCE"
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
       </Box>
       {/* Decorative element */}
       <Box
@@ -280,7 +347,7 @@ function HeroImage({ src }) {
           height: 100,
           backgroundColor: COLORS.brandGreenSoft,
           zIndex: -1,
-          borderRadius: 2
+          borderRadius: 2,
         }}
       />
     </Box>

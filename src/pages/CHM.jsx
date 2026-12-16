@@ -76,9 +76,28 @@ export default function CropHealthMonitoring() {
         <Container maxWidth="lg">
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={7}>
-              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
-                <Box sx={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: COLORS.accentPrimary }} />
-                <Typography variant="overline" sx={{ fontWeight: 700, letterSpacing: 1.5, color: COLORS.textSecondary }}>
+              <Stack
+                direction="row"
+                spacing={1}
+                alignItems="center"
+                sx={{ mb: 2 }}
+              >
+                <Box
+                  sx={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: "50%",
+                    backgroundColor: COLORS.accentPrimary,
+                  }}
+                />
+                <Typography
+                  variant="overline"
+                  sx={{
+                    fontWeight: 700,
+                    letterSpacing: 1.5,
+                    color: COLORS.textSecondary,
+                  }}
+                >
                   Service 04
                 </Typography>
               </Stack>
@@ -93,7 +112,9 @@ export default function CropHealthMonitoring() {
                 }}
               >
                 Crop Health <br />
-                <span style={{ color: COLORS.accentPrimary }}>Monitoring & Surveillance</span>
+                <span style={{ color: COLORS.accentPrimary }}>
+                  Monitoring & Surveillance
+                </span>
               </Typography>
 
               <Typography
@@ -105,8 +126,10 @@ export default function CropHealthMonitoring() {
                   mb: 5,
                 }}
               >
-                Real-time surveillance and risk indicator tracking leveraging field surveys and analytical tools.
-                Enable proactive risk assessment and timely intervention—supporting both insurance underwriting and government planning.
+                Real-time surveillance and risk indicator tracking leveraging
+                field surveys and analytical tools. Enable proactive risk
+                assessment and timely intervention—supporting both insurance
+                underwriting and government planning.
               </Typography>
 
               <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -114,13 +137,19 @@ export default function CropHealthMonitoring() {
                   variant="contained"
                   sx={{
                     backgroundColor: COLORS.accentPrimary,
-                    px: 4, py: 1.5, fontWeight: 700, borderRadius: 2,
+                    px: 4,
+                    py: 1.5,
+                    fontWeight: 700,
+                    borderRadius: 2,
                     "&:hover": { backgroundColor: COLORS.accentHover },
                   }}
                 >
                   Request Health Audit
                 </Button>
-                <Button variant="outlined" sx={{ px: 4, py: 1.5, borderRadius: 2, fontWeight: 600 }}>
+                <Button
+                  variant="outlined"
+                  sx={{ px: 4, py: 1.5, borderRadius: 2, fontWeight: 600 }}
+                >
                   View Indicators
                 </Button>
               </Stack>
@@ -137,16 +166,36 @@ export default function CropHealthMonitoring() {
                   boxShadow: "0 20px 40px rgba(0,0,0,0.08)",
                 }}
               >
-                <Typography sx={{ fontWeight: 800, mb: 4, textAlign: "center", fontSize: 18 }}>
+                <Typography
+                  sx={{
+                    fontWeight: 800,
+                    mb: 4,
+                    textAlign: "center",
+                    fontSize: 18,
+                  }}
+                >
                   Our Surveillance Footprint
                 </Typography>
                 <Grid container spacing={3}>
                   {STATS.map((st, i) => (
                     <Grid item xs={6} key={i}>
-                      <Typography sx={{ fontSize: 32, fontWeight: 800, color: COLORS.accentPrimary }}>
+                      <Typography
+                        sx={{
+                          fontSize: 32,
+                          fontWeight: 800,
+                          color: COLORS.accentPrimary,
+                        }}
+                      >
                         {st.value}
                       </Typography>
-                      <Typography sx={{ fontSize: 13, fontWeight: 600, color: COLORS.textSecondary, textTransform: "uppercase" }}>
+                      <Typography
+                        sx={{
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: COLORS.textSecondary,
+                          textTransform: "uppercase",
+                        }}
+                      >
                         {st.label}
                       </Typography>
                     </Grid>
@@ -164,8 +213,11 @@ export default function CropHealthMonitoring() {
           <Typography sx={{ fontSize: 32, fontWeight: 800, mb: 2 }}>
             Early Detection, Proactive Mitigation
           </Typography>
-          <Typography sx={{ color: COLORS.textSecondary, maxWidth: 600, mx: "auto" }}>
-            Our monitoring framework detects signs of crop stress long before they translate into yield losses.
+          <Typography
+            sx={{ color: COLORS.textSecondary, maxWidth: 600, mx: "auto" }}
+          >
+            Our monitoring framework detects signs of crop stress long before
+            they translate into yield losses.
           </Typography>
         </Box>
 
@@ -175,21 +227,27 @@ export default function CropHealthMonitoring() {
               <Paper
                 elevation={0}
                 sx={{
-                  p: 4, height: "100%", borderRadius: 3,
+                  p: 4,
+                  height: "100%",
+                  borderRadius: 3,
                   border: `1px solid ${COLORS.borderLight}`,
                   transition: "all 0.3s ease",
                   "&:hover": {
                     transform: "translateY(-8px)",
                     boxShadow: "0 15px 35px rgba(0,0,0,0.06)",
                     borderColor: COLORS.accentPrimary,
-                  }
+                  },
                 }}
               >
                 <Box sx={{ color: COLORS.accentPrimary, mb: 3 }}>
                   {React.cloneElement(feature.icon, { sx: { fontSize: 48 } })}
                 </Box>
-                <Typography sx={{ fontSize: 22, fontWeight: 800, mb: 2 }}>{feature.title}</Typography>
-                <Typography sx={{ color: COLORS.textSecondary, lineHeight: 1.7 }}>
+                <Typography sx={{ fontSize: 22, fontWeight: 800, mb: 2 }}>
+                  {feature.title}
+                </Typography>
+                <Typography
+                  sx={{ color: COLORS.textSecondary, lineHeight: 1.7 }}
+                >
                   {feature.text}
                 </Typography>
               </Paper>
@@ -207,8 +265,9 @@ export default function CropHealthMonitoring() {
                 Proactive Intervention Framework
               </Typography>
               <Typography sx={{ color: COLORS.textSecondary, mb: 5 }}>
-                We provide a standardized process to move from raw field observations
-                to actionable risk intelligence for underwriters and planners.
+                We provide a standardized process to move from raw field
+                observations to actionable risk intelligence for underwriters
+                and planners.
               </Typography>
 
               <Stack spacing={4}>
@@ -216,17 +275,32 @@ export default function CropHealthMonitoring() {
                   <Stack key={i} direction="row" spacing={3}>
                     <Box
                       sx={{
-                        width: 44, height: 44, borderRadius: "50%",
-                        backgroundColor: COLORS.white, border: `2px solid ${COLORS.accentPrimary}`,
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        flexShrink: 0, fontWeight: 800, color: COLORS.accentPrimary
+                        width: 44,
+                        height: 44,
+                        borderRadius: "50%",
+                        backgroundColor: COLORS.white,
+                        border: `2px solid ${COLORS.accentPrimary}`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        fontWeight: 800,
+                        color: COLORS.accentPrimary,
                       }}
                     >
                       {step.n}
                     </Box>
                     <Box>
-                      <Typography sx={{ fontWeight: 800, fontSize: 18, mb: 0.5 }}>{step.title}</Typography>
-                      <Typography sx={{ color: COLORS.textSecondary, fontSize: 15 }}>{step.body}</Typography>
+                      <Typography
+                        sx={{ fontWeight: 800, fontSize: 18, mb: 0.5 }}
+                      >
+                        {step.title}
+                      </Typography>
+                      <Typography
+                        sx={{ color: COLORS.textSecondary, fontSize: 15 }}
+                      >
+                        {step.body}
+                      </Typography>
                     </Box>
                   </Stack>
                 ))}
@@ -236,9 +310,11 @@ export default function CropHealthMonitoring() {
             <Grid item xs={12} md={7}>
               <Box
                 sx={{
-                  backgroundColor: COLORS.white, p: 2, borderRadius: 4,
+                  backgroundColor: COLORS.white,
+                  p: 2,
+                  borderRadius: 4,
                   border: `1px solid ${COLORS.borderLight}`,
-                  boxShadow: "0 30px 60px rgba(0,0,0,0.1)"
+                  boxShadow: "0 30px 60px rgba(0,0,0,0.1)",
                 }}
               >
                 <Box
@@ -248,19 +324,25 @@ export default function CropHealthMonitoring() {
                   alt="Monitoring Dashboard"
                 />
                 <Stack direction="row" spacing={2} sx={{ p: 2 }}>
-                  <Box sx={{ textAlign: 'center', flex: 1 }}>
+                  <Box sx={{ textAlign: "center", flex: 1 }}>
                     <TrackChanges sx={{ color: COLORS.accentPrimary }} />
-                    <Typography sx={{ fontSize: 10, fontWeight: 800 }}>LIVE TRACKING</Typography>
+                    <Typography sx={{ fontSize: 10, fontWeight: 800 }}>
+                      LIVE TRACKING
+                    </Typography>
                   </Box>
                   <Divider orientation="vertical" flexItem />
-                  <Box sx={{ textAlign: 'center', flex: 1 }}>
+                  <Box sx={{ textAlign: "center", flex: 1 }}>
                     <Public sx={{ color: COLORS.accentPrimary }} />
-                    <Typography sx={{ fontSize: 10, fontWeight: 800 }}>MULTI-STATE</Typography>
+                    <Typography sx={{ fontSize: 10, fontWeight: 800 }}>
+                      MULTI-STATE
+                    </Typography>
                   </Box>
                   <Divider orientation="vertical" flexItem />
-                  <Box sx={{ textAlign: 'center', flex: 1 }}>
+                  <Box sx={{ textAlign: "center", flex: 1 }}>
                     <VerifiedUser sx={{ color: COLORS.accentPrimary }} />
-                    <Typography sx={{ fontSize: 10, fontWeight: 800 }}>AUDIT READY</Typography>
+                    <Typography sx={{ fontSize: 10, fontWeight: 800 }}>
+                      AUDIT READY
+                    </Typography>
                   </Box>
                 </Stack>
               </Box>

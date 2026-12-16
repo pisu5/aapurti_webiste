@@ -1,12 +1,5 @@
 import React from "react";
-import {
-  Box,
-  Container,
-  Grid,
-  Typography,
-  Paper,
-  Stack,
-} from "@mui/material";
+import { Box, Container, Grid, Typography, Paper, Stack } from "@mui/material";
 
 import AgricultureIcon from "@mui/icons-material/Agriculture";
 import MapIcon from "@mui/icons-material/Map";
@@ -40,7 +33,7 @@ const totals = DATA.reduce(
     land: a.land + b.land,
     soil: a.soil + b.soil,
   }),
-  { crops: 0, land: 0, soil: 0 }
+  { crops: 0, land: 0, soil: 0 },
 );
 
 const grandTotal = totals.crops + totals.land + totals.soil;
@@ -73,14 +66,9 @@ export default function AnalyticsUpdated() {
   return (
     <Box sx={{ background: COLORS.surface, py: 6 }}>
       <Container maxWidth="xl">
-
         {/* HEADER */}
         <Box mb={4}>
-          <Typography
-            fontSize={30}
-            fontWeight={800}
-            color={COLORS.textPrimary}
-          >
+          <Typography fontSize={30} fontWeight={800} color={COLORS.textPrimary}>
             Survey Analytics
           </Typography>
           <Typography color={COLORS.textSecondary}>
@@ -125,11 +113,7 @@ export default function AnalyticsUpdated() {
             border: `1px solid ${COLORS.borderLight}`,
           }}
         >
-          <Typography
-            fontWeight={700}
-            color={COLORS.textPrimary}
-            mb={2}
-          >
+          <Typography fontWeight={700} color={COLORS.textPrimary} mb={2}>
             5-Year Trend
           </Typography>
 
@@ -169,7 +153,6 @@ export default function AnalyticsUpdated() {
             </ResponsiveContainer>
           </Box>
         </Paper>
-
       </Container>
     </Box>
   );

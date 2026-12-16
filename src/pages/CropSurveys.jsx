@@ -1,330 +1,759 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { Box, Container, Button } from "@mui/material";
+import { Link } from "react-router-dom";
 import {
-  Box,
-  Container,
-  Grid,
-  Stack,
-  Typography,
-  Button,
-  Paper,
-  Divider,
-} from "@mui/material";
-import {
-  AssignmentTurnedIn,
-  MyLocation,
-  PhotoSizeSelectActual,
-  FactCheck,
-  Description,
-} from "@mui/icons-material";
-import { COLORS, THEME } from "../styles/colors";
+  ClipboardList,
+  MapPin,
+  Camera,
+  ShieldCheck,
+  FileCheck,
+  WifiOff,
+  Smartphone,
+  Search,
+  MessageCircle,
+  Check,
+} from "lucide-react";
+import { COLORS, FONTS } from "../styles/colors";
+import CtaBanner from "../components/CtaBanner";
+import field from "../assets/field_survey.jpg";
+import team from "../assets/team.jpg";
+import cce from "../assets/cce.webp";
 
-/* ================= THEME & FONTS ================= */
-const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');`;
-const serif = { fontFamily: "'Fraunces', serif" };
-const sans = { fontFamily: "'DM Sans', sans-serif" };
-
-/* ================= DATA ================= */
-const STATS = [
-  { v: "500K+", l: "Surveys Executed" },
-  { v: "10+", l: "Crop Varieties" },
-  { v: "18+", l: "States Covered" },
-  { v: "10+", l: "Years in Field" },
+/* Content comes from the Aapurti company presentations. Items marked CONFIRM should be checked. */
+const FACTS = [
+  ["5,47,000+", "Surveys completed"],
+  ["11", "States"],
+  ["Since 2019", "PMFBY experience"],
+  ["Online + offline", "In-house survey apps"],
 ];
 
-const SERVICES = [
+const TYPES = [
   {
-    n: "01",
-    cat: "Crop Loss Surveys",
-    title: "Localized Calamity Assessment",
-    body: "Rapid, accurate field verification for weather-related crop damage. Geo-tagged data capture delivers verifiable evidence that accelerates insurance claim processing.",
-    tags: ["PMFBY Compliance", "Weather Verification"],
-    icon: "🌾",
+    id: "local",
+    label: "Localised calamity",
+    image: field,
+    lead: "Assessment of crop damage from local events, so that claims can be settled on evidence.",
+    covers:
+      "Hailstorm, landslide, inundation, cloud burst and natural fire, as defined under PMFBY guidelines.", // CONFIRM wording against the current guidelines
+    points: [
+      "Plots verified on the ground by a trained surveyor",
+      "Location captured automatically by the app",
+      "Photo and video evidence attached to each survey",
+      "Form 2 checked by our QC team before submission",
+    ],
   },
   {
-    n: "02",
-    cat: "Post-Harvest Analysis",
-    title: "Post Harvest Loss Surveys",
-    body: "Post-harvest surveys require precision sampling. Trained enumerators conduct assessments with media evidence, co-witness sign-off, and real-time sync.",
-    tags: ["Precision Sampling", "Co-witness Verified"],
-    icon: "🚜",
+    id: "ph",
+    label: "Post-harvest loss",
+    image: cce,
+    lead: "Assessment of losses to harvested crop that is drying in the field.",
+    covers:
+      "Crop cut and left to dry that is damaged by cyclone, cyclonic rain or unseasonal rain, within the period set by PMFBY guidelines.", // CONFIRM wording against the current guidelines
+    points: [
+      "Surveys assigned with a scientific method",
+      "Geo-tagged verification of each plot",
+      "Evidence captured even where there is no network",
+      "Timely signature and Form 2 submission",
+    ],
   },
 ];
 
 const STEPS = [
   {
-    n: "01",
-    title: "Survey Planning & Assignment",
-    icon: <AssignmentTurnedIn />,
-    body: "Programs centrally configured and digitally deployed to field staff with full context.",
-    pts: ["Farmer & plot master data uploaded", "Assignments pushed to surveyors' devices"],
+    icon: ClipboardList,
+    title: "Assign",
+    lead: "Surveys are planned and given to surveyors using a scientific assignment method.",
+    points: [
+      "Work follows PMFBY procedures",
+      "Teams can be brought in from other districts or states when needed",
+    ],
   },
   {
-    n: "02",
-    title: "On-Ground Crop Verification",
-    icon: <MyLocation />,
-    body: "Surveyors visit each plot and record crop observations in real time from the field.",
-    pts: ["Crop type and variety confirmed on-site", "Automatic GPS capture at point of entry"],
+    icon: MapPin,
+    title: "Verify",
+    lead: "Surveyors visit the plot and confirm it on the ground.",
+    points: [
+      "Geo-tagged verification of every plot",
+      "One user, one device, so each survey has an owner",
+    ],
   },
   {
-    n: "03",
-    title: "Geo-Tagged Image Capture",
-    icon: <PhotoSizeSelectActual />,
-    body: "Photographic evidence taken under enforced in-app capture rules for compliance.",
-    pts: ["Time-stamped and GPS-pinned photos", "Camera access locked to the survey app"],
+    icon: Camera,
+    title: "Capture",
+    lead: "Photos, videos and observations are recorded in the survey app.",
+    points: [
+      "Latitude and longitude captured automatically",
+      "Works offline and syncs when the network returns",
+    ],
   },
   {
-    n: "04",
-    title: "Validation & Quality Controls",
-    icon: <FactCheck />,
-    body: "Automated and supervisor checks filter out non-compliant or anomalous records.",
-    pts: ["GPS deviation and mismatch flags", "Image quality and compliance checks"],
+    icon: ShieldCheck,
+    title: "Check",
+    lead: "Our own teams review the work before it goes to the insurer.",
+    points: [
+      "Dedicated QC and audit team for surveys",
+      "QC of Form 2 before submission",
+      "Fraud detection and surveillance team",
+    ],
   },
   {
-    n: "05",
-    title: "Client Outputs & Audit Trail",
-    icon: <Description />,
-    body: "Final datasets delivered clean, structured, and fully traceable from field to report.",
-    pts: ["Plot-wise structured export datasets", "End-to-end audit log for all entries"],
+    icon: FileCheck,
+    title: "Report",
+    lead: "Insurers receive summaries they can act on.",
+    points: [
+      "Insurer-ready summaries, shared quickly over WhatsApp",
+      "Live dashboards to follow progress",
+    ],
   },
 ];
 
-export default function CropSurveyPage() {
-  const [activeStep, setActiveStep] = useState(0);
+const FEATURES = [
+  [
+    MapPin,
+    "Geo-tagged plots",
+    "Location is captured by the app, which prevents spoofing.",
+  ],
+  [
+    WifiOff,
+    "Offline capture",
+    "Data is recorded in remote areas and synced automatically.",
+  ],
+  [Smartphone, "One user, one device", "Clear accountability for every entry."],
+  [Search, "Fraud surveillance", "A dedicated team looks for irregularities."],
+  [
+    ShieldCheck,
+    "QC before submission",
+    "Forms are checked by an independent QC team.",
+  ],
+  [
+    MessageCircle,
+    "Rapid reporting",
+    "Summaries can be shared with insurers over WhatsApp.",
+  ],
+];
 
-  useEffect(() => {
-    const el = document.createElement("style");
-    el.textContent = FONTS;
-    document.head.appendChild(el);
-    return () => document.head.removeChild(el);
-  }, []);
+const Label = ({ children, light, center }) => (
+  <Box
+    sx={{
+      display: "inline-flex",
+      alignItems: "center",
+      gap: 1.5,
+      mb: 2,
+      fontFamily: FONTS.body,
+      fontWeight: 700,
+      fontSize: 13,
+      letterSpacing: "0.12em",
+      textTransform: "uppercase",
+      color: light ? COLORS.accentPrimary : COLORS.earthBrown,
+      justifyContent: center ? "center" : "flex-start",
+    }}
+  >
+    <Box
+      component="span"
+      sx={{ width: 36, height: 3, bgcolor: COLORS.accentPrimary }}
+    />{" "}
+    {children}
+  </Box>
+);
+const h2 = {
+  fontFamily: FONTS.heading,
+  color: COLORS.textPrimary,
+  fontSize: { xs: 28, md: 38 },
+  lineHeight: 1.25,
+  m: 0,
+  mb: 2,
+};
+const body = {
+  fontFamily: FONTS.body,
+  color: COLORS.textSecondary,
+  fontSize: 18,
+  lineHeight: 1.65,
+  m: 0,
+};
+const focus = {
+  "&:focus-visible": {
+    outline: `3px solid ${COLORS.accentPrimary}`,
+    outlineOffset: 2,
+  },
+};
+
+function Checks({ items, light }) {
+  return (
+    <Box
+      component="ul"
+      sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gap: 1.5 }}
+    >
+      {items.map((p) => (
+        <Box
+          component="li"
+          key={p}
+          sx={{
+            display: "flex",
+            gap: 1.5,
+            alignItems: "flex-start",
+            fontFamily: FONTS.body,
+            fontSize: 17,
+            lineHeight: 1.5,
+            color: light ? COLORS.white : COLORS.textPrimary,
+          }}
+        >
+          <Box
+            sx={{
+              width: 24,
+              height: 24,
+              mt: "2px",
+              borderRadius: "50%",
+              flexShrink: 0,
+              bgcolor: COLORS.accentPrimary,
+              color: COLORS.textPrimary,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Check size={15} aria-hidden="true" />
+          </Box>
+          {p}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+export default function CropSurveyPage() {
+  const [typeId, setTypeId] = useState("local");
+  const [step, setStep] = useState(0);
+  const type = TYPES.find((t) => t.id === typeId);
+  const current = STEPS[step];
+  const StepIcon = current.icon;
 
   return (
-    <Box sx={{ ...sans, backgroundColor: COLORS.neutralLightGray, minHeight: "100vh" }}>
-
-      {/* ================= HERO ================= */}
+    <main>
+      {/* HERO */}
       <Box
         sx={{
-          pt: { xs: 8, md: 12 },
-          pb: { xs: 12, md: 16 },
-          background: `linear-gradient(135deg, ${COLORS.secondaryGreen} 0%, #2A2914 100%)`,
-          color: COLORS.neutralWhite,
+          position: "relative",
+          pt: { xs: 14, md: 18 },
+          pb: { xs: 14, md: 16 },
+          color: COLORS.white,
+          backgroundImage: `url(${field})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(90deg, rgba(38,38,15,.94), rgba(38,38,15,.75) 60%, rgba(38,38,15,.5))",
+          }}
+        />
+        <Container maxWidth="lg" sx={{ position: "relative" }}>
+          <Label light>Crop loss surveys</Label>
+          <Box
+            component="h1"
+            sx={{
+              fontFamily: FONTS.heading,
+              fontSize: { xs: 34, md: 56 },
+              lineHeight: 1.2,
+              m: 0,
+              mb: 3,
+              maxWidth: 760,
+            }}
+          >
+            Field surveys insurers can trust
+          </Box>
+          <Box
+            component="p"
+            sx={{
+              ...body,
+              color: COLORS.white,
+              fontSize: { xs: 17, md: 20 },
+              maxWidth: 640,
+              mb: 5,
+            }}
+          >
+            We carry out localised calamity and post-harvest loss surveys with
+            geo-tagged evidence, trained surveyors and a quality check on every
+            form before it is submitted.
+          </Box>
+          <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2 }}>
+            <Button
+              href="#survey-types"
+              sx={{
+                fontFamily: FONTS.body,
+                textTransform: "none",
+                fontWeight: 600,
+                fontSize: 17,
+                px: 4,
+                py: 1.4,
+                borderRadius: 1,
+                bgcolor: COLORS.accentPrimary,
+                color: COLORS.textPrimary,
+                "&:hover": { bgcolor: COLORS.accentHover },
+              }}
+            >
+              Explore survey types
+            </Button>
+            <Button
+              component={Link}
+              to="/services"
+              variant="outlined"
+              sx={{
+                fontFamily: FONTS.body,
+                textTransform: "none",
+                fontWeight: 600,
+                fontSize: 17,
+                px: 4,
+                py: 1.4,
+                borderRadius: 1,
+                color: COLORS.white,
+                borderColor: COLORS.white,
+              }}
+            >
+              All services
+            </Button>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* FACTS */}
+      <Container
+        maxWidth="lg"
+        sx={{ position: "relative", zIndex: 2, mt: { xs: -7, md: -8 } }}
+      >
+        <Box
+          component="ul"
+          sx={{
+            listStyle: "none",
+            m: 0,
+            p: 0,
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(4, 1fr)" },
+            bgcolor: COLORS.white,
+            borderRadius: 2,
+            borderBottom: `4px solid ${COLORS.accentPrimary}`,
+            boxShadow: "0 24px 48px -20px rgba(38,38,15,.4)",
+          }}
+        >
+          {FACTS.map(([v, l], i) => (
+            <Box
+              component="li"
+              key={l}
+              sx={{
+                p: { xs: 2.5, md: 3.5 },
+                textAlign: "center",
+                borderLeft: {
+                  md: i ? `1px solid ${COLORS.borderLight}` : "none",
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  fontFamily: FONTS.heading,
+                  fontWeight: 700,
+                  color: COLORS.brandGreen,
+                  fontSize: { xs: 22, md: 28 },
+                }}
+              >
+                {v}
+              </Box>
+              <Box
+                sx={{
+                  fontFamily: FONTS.body,
+                  color: COLORS.textMuted,
+                  fontSize: 15,
+                  mt: 0.5,
+                }}
+              >
+                {l}
+              </Box>
+            </Box>
+          ))}
+        </Box>
+      </Container>
+
+      {/* SURVEY TYPES */}
+      <Box
+        id="survey-types"
+        component="section"
+        sx={{ py: { xs: 8, md: 12 }, scrollMarginTop: 64 }}
+      >
+        <Container maxWidth="lg">
+          <Box sx={{ maxWidth: 680, mb: 5 }}>
+            <Label>Survey types</Label>
+            <Box component="h2" sx={h2}>
+              Two kinds of loss survey
+            </Box>
+            <Box component="p" sx={body}>
+              Choose a type to see what it covers and how we do it.
+            </Box>
+          </Box>
+          <Box
+            role="tablist"
+            aria-label="Survey type"
+            sx={{
+              display: "inline-flex",
+              p: 0.75,
+              mb: 4,
+              bgcolor: COLORS.surfaceMuted,
+              borderRadius: 2,
+              maxWidth: "100%",
+            }}
+          >
+            {TYPES.map((t) => (
+              <Box
+                key={t.id}
+                component="button"
+                type="button"
+                role="tab"
+                aria-selected={t.id === typeId}
+                onClick={() => setTypeId(t.id)}
+                sx={{
+                  all: "unset",
+                  cursor: "pointer",
+                  boxSizing: "border-box",
+                  px: { xs: 2, md: 4 },
+                  py: 1.5,
+                  borderRadius: 1.5,
+                  fontFamily: FONTS.body,
+                  fontWeight: 600,
+                  fontSize: { xs: 15, md: 17 },
+                  textAlign: "center",
+                  bgcolor: t.id === typeId ? COLORS.brandGreen : "transparent",
+                  color: t.id === typeId ? COLORS.white : COLORS.textSecondary,
+                  transition: "all .2s",
+                  ...focus,
+                }}
+              >
+                {t.label}
+              </Box>
+            ))}
+          </Box>
+          <Box
+            key={type.id}
+            role="tabpanel"
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+              gap: { xs: 4, md: 8 },
+              alignItems: "center",
+              animation: "svIn .35s ease",
+              "@keyframes svIn": {
+                from: { opacity: 0, transform: "translateY(10px)" },
+                to: { opacity: 1, transform: "none" },
+              },
+              "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+            }}
+          >
+            <Box
+              component="img"
+              src={type.image}
+              alt={`${type.label} survey in the field`}
+              sx={{
+                width: "100%",
+                height: { xs: 260, md: 400 },
+                objectFit: "cover",
+                borderRadius: 2,
+                boxShadow: 3,
+              }}
+            />
+            <div>
+              <Box
+                component="p"
+                sx={{ ...body, color: COLORS.textPrimary, fontSize: 20, mb: 2 }}
+              >
+                {type.lead}
+              </Box>
+              <Box
+                component="p"
+                sx={{
+                  ...body,
+                  fontSize: 16,
+                  mb: 3,
+                  p: 2,
+                  bgcolor: COLORS.earthBrownSoft,
+                  borderLeft: `4px solid ${COLORS.accentPrimary}`,
+                  borderRadius: 1,
+                }}
+              >
+                <strong>What it covers: </strong>
+                {type.covers}
+              </Box>
+              <Checks items={type.points} />
+            </div>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* WORKFLOW */}
+      <Box
+        component="section"
+        sx={{
+          py: { xs: 8, md: 12 },
+          bgcolor: COLORS.brandGreen,
+          color: COLORS.white,
         }}
       >
         <Container maxWidth="lg">
-          <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 3 }}>
-            <Box sx={{ width: 4, height: 24, backgroundColor: COLORS.accentCTA }} />
-            <Typography variant="overline" sx={{ letterSpacing: 2, opacity: 0.9, fontWeight: 700 }}>
-              PMFBY Certified Crop Survey Operations
-            </Typography>
-          </Stack>
-
-          <Grid container spacing={6} alignItems="center">
-            <Grid item xs={12} md={6}>
-              <Typography
-                sx={{
-                  ...serif,
-                  fontSize: { xs: 42, md: 64 },
-                  lineHeight: 1.1,
-                  fontWeight: 500,
-                  mb: 4,
-                }}
-              >
-                Field-Proven <br />
-                <span style={{ color: COLORS.accentCTA, fontStyle: "italic" }}>Agricultural</span> <br />
-                Survey Services
-              </Typography>
-              <Button
-                variant="contained"
-                size="large"
-                sx={{
-                  backgroundColor: COLORS.accentCTA,
-                  color: COLORS.neutralDarkGray,
-                  fontWeight: 700,
-                  px: 4,
-                  py: 1.5,
-                  borderRadius: 2,
-                  "&:hover": { backgroundColor: COLORS.secondaryBrown, color: COLORS.neutralWhite },
-                }}
-              >
-                Get Field Reports
-              </Button>
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <Typography sx={{ fontSize: 18, opacity: 0.85, lineHeight: 1.8, maxWidth: 450, mb: 4 }}>
-                Empowering insurers and government bodies with digitized, co-witnessed field data. Our surveys ensure 99.9% accuracy through automated GPS locks and real-time synchronization.
-              </Typography>
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
-
-      {/* ================= STATS BAR ================= */}
-      <Container maxWidth="lg" sx={{ mt: -8, position: "relative", zIndex: 10 }}>
-        <Paper
-          elevation={4}
-          sx={{
-            p: { xs: 3, md: 5 },
-            borderRadius: 4,
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr 1fr", md: "1fr 1fr 1fr 1fr" },
-            gap: 4,
-            backgroundColor: COLORS.neutralWhite,
-          }}
-        >
-          {STATS.map((st, i) => (
-            <Box key={i} sx={{ textAlign: "center", borderRight: { md: i !== 3 ? `1px solid ${COLORS.neutralLightGray}` : "none" } }}>
-              <Typography sx={{ ...serif, fontSize: 42, fontWeight: 500, color: COLORS.secondaryBrown, lineHeight: 1 }}>
-                {st.v}
-              </Typography>
-              <Typography sx={{ fontSize: 12, fontWeight: 600, color: COLORS.secondaryBlue, mt: 1, textTransform: "uppercase" }}>
-                {st.l}
-              </Typography>
+          <Box sx={{ textAlign: "center", maxWidth: 680, mx: "auto", mb: 6 }}>
+            <Label light center>
+              How a survey works
+            </Label>
+            <Box component="h2" sx={{ ...h2, color: COLORS.white }}>
+              From assignment to report
             </Box>
-          ))}
-        </Paper>
-      </Container>
-
-      {/* ================= SERVICES ================= */}
-      <Container maxWidth="lg" sx={{ py: 12 }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-end" sx={{ mb: 6 }}>
-          <Box>
-            <Typography sx={{ ...serif, fontSize: 36, color: COLORS.neutralDarkGray }}>Our Specializations</Typography>
-            <Typography sx={{ color: COLORS.secondaryBlue, mt: 1 }}>Guideline-compliant field operations.</Typography>
           </Box>
-          <Box sx={{ display: { xs: "none", md: "block" }, px: 2, py: 1, backgroundColor: `${COLORS.statusSuccess}15`, borderRadius: 2 }}>
-            <Typography sx={{ fontSize: 12, color: COLORS.statusSuccess, fontWeight: 700 }}>✓ PMFBY COMPLIANT</Typography>
-          </Box>
-        </Stack>
-
-        <Grid container spacing={4}>
-          {SERVICES.map((sv) => (
-            <Grid item xs={12} md={6} key={sv.n}>
-              <Paper
-                sx={{
-                  p: 5,
-                  height: "100%",
-                  borderRadius: 4,
-                  border: `1px solid #E5E7EB`,
-                  backgroundColor: COLORS.neutralWhite,
-                  position: "relative",
-                  transition: "0.3s",
-                  "&:hover": { transform: "translateY(-8px)", boxShadow: "0 20px 40px rgba(90, 89, 44, 0.08)" },
-                }}
-              >
-                <Typography sx={{ ...serif, fontSize: 64, position: "absolute", right: 30, top: 20, opacity: 0.05, color: COLORS.secondaryGreen }}>
-                  {sv.n}
-                </Typography>
-                <Box sx={{ fontSize: 40, mb: 3 }}>{sv.icon}</Box>
-                <Typography sx={{ color: COLORS.secondaryBrown, fontWeight: 700, fontSize: 12, mb: 1, textTransform: "uppercase", letterSpacing: 1 }}>
-                  {sv.cat}
-                </Typography>
-                <Typography sx={{ ...serif, fontSize: 24, mb: 2, color: COLORS.secondaryGreen }}>{sv.title}</Typography>
-                <Typography sx={{ color: COLORS.neutralDarkGray, mb: 4, lineHeight: 1.7 }}>{sv.body}</Typography>
-                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                  {sv.tags.map((t) => (
-                    <Box key={t} sx={{ px: 1.5, py: 0.5, backgroundColor: COLORS.neutralLightGray, borderRadius: 1.5, mb: 1 }}>
-                      <Typography sx={{ fontSize: 11, fontWeight: 600, color: COLORS.secondaryGreen }}>{t}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </Paper>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-
-      {/* ================= WORKFLOW ================= */}
-      <Box sx={{ py: 12, backgroundColor: COLORS.neutralWhite, borderTop: `1px solid ${COLORS.neutralLightGray}` }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: "center", mb: 8 }}>
-            <Typography sx={{ ...serif, fontSize: 40, mb: 2, color: COLORS.neutralDarkGray }}>Execution Excellence Workflow</Typography>
-            <Typography sx={{ color: COLORS.secondaryBlue, maxWidth: 600, mx: "auto" }}>
-              A standardized, field-proven workflow built for large-scale PMFBY crop survey operations.
-            </Typography>
-          </Box>
-
-          <Grid container spacing={4}>
-            <Grid item xs={12} md={4}>
-              <Stack spacing={2}>
-                {STEPS.map((step, i) => (
-                  <Paper
-                    key={i}
-                    onClick={() => setActiveStep(i)}
-                    elevation={0}
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "300px 1fr" },
+              bgcolor: COLORS.white,
+              borderRadius: 3,
+              overflow: "hidden",
+              color: COLORS.textPrimary,
+            }}
+          >
+            <Box
+              role="tablist"
+              aria-label="Survey steps"
+              aria-orientation="vertical"
+              sx={{
+                display: "flex",
+                flexDirection: { xs: "row", md: "column" },
+                overflowX: { xs: "auto", md: "visible" },
+                bgcolor: COLORS.surfaceMuted,
+              }}
+            >
+              {STEPS.map((s, i) => (
+                <Box
+                  key={s.title}
+                  component="button"
+                  type="button"
+                  role="tab"
+                  aria-selected={i === step}
+                  onClick={() => setStep(i)}
+                  sx={{
+                    all: "unset",
+                    boxSizing: "border-box",
+                    cursor: "pointer",
+                    flex: { xs: "0 0 auto", md: 1 },
+                    minWidth: { xs: 130, md: 0 },
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.5,
+                    px: 2.5,
+                    py: { xs: 2, md: 2.5 },
+                    fontFamily: FONTS.heading,
+                    fontSize: 18,
+                    bgcolor: i === step ? COLORS.white : "transparent",
+                    color:
+                      i === step ? COLORS.brandGreen : COLORS.textSecondary,
+                    borderLeft: {
+                      md: `5px solid ${i === step ? COLORS.accentPrimary : "transparent"}`,
+                    },
+                    borderBottom: {
+                      xs: `4px solid ${i === step ? COLORS.accentPrimary : "transparent"}`,
+                      md: `1px solid ${COLORS.borderLight}`,
+                    },
+                    ...focus,
+                  }}
+                >
+                  <Box
                     sx={{
-                      p: 3,
-                      cursor: "pointer",
-                      borderRadius: 3,
-                      border: `1px solid ${activeStep === i ? COLORS.secondaryGreen : COLORS.neutralLightGray}`,
-                      backgroundColor: activeStep === i ? COLORS.secondaryGreen : COLORS.neutralLightGray,
-                      color: activeStep === i ? COLORS.neutralWhite : COLORS.neutralDarkGray,
-                      transition: "all 0.2s ease-in-out",
-                      "&:hover": {
-                        backgroundColor: activeStep === i ? COLORS.secondaryGreen : "#EAEAEA",
-                      }
+                      width: 30,
+                      height: 30,
+                      borderRadius: "50%",
+                      flexShrink: 0,
+                      bgcolor:
+                        i === step ? COLORS.accentPrimary : COLORS.borderStrong,
+                      color: COLORS.textPrimary,
+                      fontWeight: 700,
+                      fontSize: 15,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    <Typography sx={{ fontSize: 12, opacity: activeStep === i ? 0.8 : 0.6, fontWeight: 700, mb: 0.5 }}>
-                      STEP {step.n}
-                    </Typography>
-                    <Typography sx={{ fontWeight: 700 }}>{step.title}</Typography>
-                  </Paper>
-                ))}
-              </Stack>
-            </Grid>
-
-            <Grid item xs={12} md={8}>
-              <Paper
-                elevation={3}
+                    {i + 1}
+                  </Box>
+                  {s.title}
+                </Box>
+              ))}
+            </Box>
+            <Box
+              key={step}
+              role="tabpanel"
+              sx={{ p: { xs: 3, md: 6 }, animation: "svIn .35s ease" }}
+            >
+              <Box
                 sx={{
-                  p: { xs: 4, md: 6 },
-                  height: "100%",
-                  borderRadius: 4,
-                  position: "relative",
-                  overflow: "hidden",
-                  backgroundColor: COLORS.neutralWhite,
-                  border: `1px solid ${COLORS.neutralLightGray}`
+                  width: 56,
+                  height: 56,
+                  borderRadius: 2,
+                  bgcolor: COLORS.brandGreenSoft,
+                  color: COLORS.brandGreen,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  mb: 2,
                 }}
               >
-                <Box sx={{ color: COLORS.secondaryGreen, mb: 3 }}>
-                  {/* Removed the TypeScript 'as' assertion here */}
-                  {React.cloneElement(STEPS[activeStep].icon, { sx: { fontSize: 48 } })}
-                </Box>
-                <Typography sx={{ ...serif, fontSize: 32, mb: 2, color: COLORS.secondaryGreen }}>{STEPS[activeStep].title}</Typography>
-                <Typography sx={{ fontSize: 18, color: COLORS.neutralDarkGray, mb: 4, lineHeight: 1.6 }}>{STEPS[activeStep].body}</Typography>
-
-                <Divider sx={{ mb: 4, borderColor: COLORS.neutralLightGray }} />
-
-                <Typography variant="overline" sx={{ fontWeight: 700, color: COLORS.secondaryBrown, letterSpacing: 1 }}>Key Activities</Typography>
-                <Stack spacing={2.5} sx={{ mt: 2 }}>
-                  {STEPS[activeStep].pts.map((pt, i) => (
-                    <Stack key={i} direction="row" spacing={2} alignItems="center">
-                      <Box sx={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: COLORS.accentCTA, flexShrink: 0 }} />
-                      <Typography sx={{ fontWeight: 500, color: COLORS.secondaryBlue }}>{pt}</Typography>
-                    </Stack>
-                  ))}
-                </Stack>
-
-                <Box sx={{
-                  mt: 6,
-                  p: 2.5,
-                  backgroundColor: COLORS.neutralLightGray,
-                  borderRadius: 2,
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center"
+                <StepIcon size={30} aria-hidden="true" />
+              </Box>
+              <Box
+                component="h3"
+                sx={{
+                  fontFamily: FONTS.heading,
+                  color: COLORS.brandGreen,
+                  fontSize: { xs: 24, md: 30 },
+                  m: 0,
+                  mb: 1.5,
                 }}
+              >
+                Step {step + 1}: {current.title}
+              </Box>
+              <Box component="p" sx={{ ...body, mb: 3 }}>
+                {current.lead}
+              </Box>
+              <Checks items={current.points} />
+              <Box
+                aria-hidden="true"
+                sx={{
+                  mt: 4,
+                  height: 6,
+                  borderRadius: 3,
+                  bgcolor: COLORS.borderLight,
+                }}
+              >
+                <Box
+                  sx={{
+                    height: "100%",
+                    width: `${((step + 1) / STEPS.length) * 100}%`,
+                    bgcolor: COLORS.accentPrimary,
+                    borderRadius: 3,
+                    transition: "width .35s",
+                  }}
+                />
+              </Box>
+              <Box
+                sx={{ display: "flex", justifyContent: "space-between", mt: 3 }}
+              >
+                <Button
+                  disabled={step === 0}
+                  onClick={() => setStep(step - 1)}
+                  sx={{
+                    fontFamily: FONTS.body,
+                    textTransform: "none",
+                    fontWeight: 600,
+                    color: COLORS.brandGreen,
+                  }}
                 >
-                  <Typography sx={{ fontSize: 14, fontWeight: 700, color: COLORS.neutralDarkGray }}>Progress Workflow</Typography>
-                  <Typography sx={{ fontSize: 14, color: COLORS.secondaryGreen, fontWeight: 800 }}>
-                    {Math.round(((activeStep + 1) / STEPS.length) * 100)}% Complete
-                  </Typography>
-                </Box>
-              </Paper>
-            </Grid>
-          </Grid>
+                  Previous
+                </Button>
+                <Button
+                  disabled={step === STEPS.length - 1}
+                  onClick={() => setStep(step + 1)}
+                  sx={{
+                    fontFamily: FONTS.body,
+                    textTransform: "none",
+                    fontWeight: 600,
+                    px: 3,
+                    bgcolor: COLORS.accentPrimary,
+                    color: COLORS.textPrimary,
+                    "&:hover": { bgcolor: COLORS.accentHover },
+                    "&.Mui-disabled": { opacity: 0.4 },
+                  }}
+                >
+                  Next step
+                </Button>
+              </Box>
+            </Box>
+          </Box>
         </Container>
       </Box>
-    </Box>
+
+      {/* FEATURES + PHOTO */}
+      <Box
+        component="section"
+        sx={{ py: { xs: 8, md: 12 }, bgcolor: COLORS.surface }}
+      >
+        <Container
+          maxWidth="lg"
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "5fr 7fr" },
+            gap: { xs: 5, md: 8 },
+            alignItems: "center",
+          }}
+        >
+          <div>
+            <Label>Why our surveys are reliable</Label>
+            <Box component="h2" sx={h2}>
+              Controls built into every survey
+            </Box>
+            <Box component="p" sx={{ ...body, mb: 3 }}>
+              Our own apps and our own review teams make each record traceable.
+            </Box>
+            <Box
+              component="img"
+              src={team}
+              alt="Aapurti field team"
+              sx={{
+                width: "100%",
+                height: { xs: 220, md: 280 },
+                objectFit: "cover",
+                borderRadius: 2,
+              }}
+            />
+          </div>
+          <Box
+            component="ul"
+            sx={{
+              listStyle: "none",
+              p: 0,
+              m: 0,
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+              gap: 2.5,
+            }}
+          >
+            {FEATURES.map(([Icon, title, text]) => (
+              <Box
+                component="li"
+                key={title}
+                sx={{
+                  p: 3,
+                  bgcolor: COLORS.white,
+                  border: `1px solid ${COLORS.borderLight}`,
+                  borderBottom: `3px solid ${COLORS.accentPrimary}`,
+                  borderRadius: 2,
+                }}
+              >
+                <Icon size={28} color={COLORS.brandGreen} aria-hidden="true" />
+                <Box
+                  component="h3"
+                  sx={{
+                    fontFamily: FONTS.heading,
+                    color: COLORS.brandGreen,
+                    fontSize: 19,
+                    m: 0,
+                    my: 1,
+                  }}
+                >
+                  {title}
+                </Box>
+                <Box component="p" sx={{ ...body, fontSize: 16 }}>
+                  {text}
+                </Box>
+              </Box>
+            ))}
+          </Box>
+        </Container>
+      </Box>
+
+      <CtaBanner />
+    </main>
   );
 }

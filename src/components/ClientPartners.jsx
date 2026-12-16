@@ -1,143 +1,169 @@
 import React from "react";
-import { Box, Container, Typography, Grid, Paper } from "@mui/material";
-import { COLORS } from "../styles/colors";
-import fgi from "../assets/fgi.png";
-import chola from "../assets/chola.png";
+import { Box, Container } from "@mui/material";
+import { COLORS, FONTS } from "../styles/colors";
 import sbig from "../assets/sbig.svg";
-import bajaj from "../assets/bajaj.png";
+import fgi from "../assets/fgi.png";
 import oicl from "../assets/oicl.jpg";
-import DeHaat_Logo from "../assets/DeHaat_Logo.png";
+import bajaj from "../assets/bajaj.png";
+import chola from "../assets/chola.png";
+import dehaat from "../assets/DeHaat_Logo.png";
+import nicl from "../assets/NICL_Logo.jpg";
+import uiic from "../assets/United_India_Insurance.svg";
+import kshema from "../assets/kshema.png";
 
+// Show a logo only if that company has allowed it.
 const CLIENTS = [
-  { name: "SBIG", logo: sbig },
+  { name: "SBI General Insurance", logo: sbig },
+  { name: "Kshema General Insurance", logo: kshema },
   {
-    name: "Kshema",
-    logo: "https://kshema.co/wp-content/uploads/2024/05/kshema-logo-new.png",
+    name: "Bajaj General",
+    logo: "https://www.bajajgeneralinsurance.com/content/dam/revampbagic/homepage/BGIL-logo.gif",
   },
-  { name: "Bajaj Allianz", logo: bajaj },
-  { name: "OICL", logo: oicl },
-  {
-    name: "Reliance General",
-    logo: "https://www.reliancegeneral.co.in/SiteAssets/MidLife/images/logo.webp",
-  },
-  { name: "Dehaat", logo: DeHaat_Logo },
-  { name: "FGI", logo: fgi },
-  { name: "Chola", logo: chola },
+  { name: "The Oriental Insurance Company", logo: oicl },
+  { name: "United India Insurance", logo: uiic },
+  { name: "National Insurance Company", logo: nicl },
   {
     name: "Reliance General Insurance",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Reliance_General_Insurance.svg/120px-Reliance_General_Insurance.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20130710210831",
+    logo: "https://www.reliancegeneral.co.in/SiteAssets/MidLife/images/logo.webp",
   },
+  { name: "DeHaat", logo: dehaat },
+  {
+    name: "Generali Central Insurance Company",
+    logo: "	https://assets.generalicentralinsurance.com/strapi/logo_5c94a81270.svg",
+  },
+  { name: "Cholamandalam MS General Insurance", logo: chola },
 ];
 
 export default function ClientPartners() {
   return (
     <Box
       component="section"
+      aria-labelledby="clients-heading"
       sx={{
-        py: { xs: 8, md: 10 },
-        background: `linear-gradient(
-          180deg,
-          ${COLORS.surface} 0%,
-          ${COLORS.brandGreenSoft} 100%
-        )`,
+        py: { xs: 7, md: 10 },
+        background: `linear-gradient(180deg, ${COLORS.surface} 0%, ${COLORS.brandGreenSoft} 100%)`,
       }}
     >
       <Container maxWidth="lg">
-        {/* HEADER */}
-        <Box mb={6} textAlign="center">
-          <Typography
+        <Box sx={{ textAlign: "center", mb: 6 }}>
+          <Box
+            component="h2"
+            id="clients-heading"
             sx={{
-              fontSize: { xs: 26, md: 34 },
-              fontWeight: 800,
+              fontFamily: FONTS.heading,
+              fontSize: { xs: 28, md: 36 },
               color: COLORS.textPrimary,
-              mb: 1,
+              m: 0,
+              mb: 1.5,
             }}
           >
-            Trusted by Industry Leaders
-          </Typography>
-
-          <Typography
+            Trusted by insurers and agri-businesses
+          </Box>
+          <Box
+            component="p"
             sx={{
-              fontSize: 15,
+              fontFamily: FONTS.body,
+              fontSize: 17,
+              lineHeight: 1.6,
               color: COLORS.textSecondary,
-              maxWidth: 640,
+              maxWidth: 680,
               mx: "auto",
+              my: 0,
             }}
           >
-            Our field execution and Off-site support have been trusted by insurers,
-            enterprises, and public-sector programs nationwide.
-          </Typography>
+            We support crop insurance companies and agri-businesses with field
+            surveys, crop cutting experiment monitoring and data quality checks
+            across India.
+          </Box>
         </Box>
 
-        {/* LOGO PANEL */}
-        <Paper
-          elevation={0}
+        <Box
+          component="ul"
           sx={{
-            backgroundColor: COLORS.white,
-            border: `1px solid ${COLORS.borderLight}`,
-            borderRadius: 4,
-            px: { xs: 3, md: 6 },
-            py: { xs: 4, md: 5 },
+            listStyle: "none",
+            p: 0,
+            m: 0,
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr 1fr", md: "repeat(5, 1fr)" },
+            gap: { xs: 2, md: 2.5 },
           }}
         >
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "repeat(auto-fit, minmax(120px, 1fr))",
-                sm: "repeat(auto-fit, minmax(140px, 1fr))",
-                md: "repeat(auto-fit, minmax(160px, 1fr))",
-              },
-              gap: { xs: 3, md: 4 },
-              alignItems: "center",
-            }}
-          >
-            {CLIENTS.map((client, index) => (
+          {CLIENTS.map((c) => (
+            <Box
+              component="li"
+              key={c.name}
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                bgcolor: COLORS.white,
+                border: `1px solid ${COLORS.borderLight}`,
+                borderRadius: 3,
+                overflow: "hidden",
+                transition: "box-shadow .2s, transform .2s, border-color .2s",
+                "&:hover": {
+                  boxShadow: "0 10px 24px rgba(38,38,15,.1)",
+                  transform: "translateY(-4px)",
+                  borderColor: COLORS.accentPrimary,
+                },
+              }}
+            >
               <Box
-                key={index}
                 sx={{
-                  height: 72,
+                  height: 96,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  borderRadius: 2,
-                  backgroundColor: COLORS.surfaceMuted,
-                  transition: "all 0.25s ease",
-                  "&:hover": {
-                    backgroundColor: COLORS.techBlueSoft,
-                    transform: "translateY(-4px)",
-                  },
+                  p: 2,
                 }}
               >
                 <img
-                  src={client.logo}
-                  alt={client.name}
-                  style={{
-                    maxHeight: 40,
-                    maxWidth: "80%",
-                    objectFit: "contain",
-                  }}
+                  src={c.logo}
+                  alt=""
+                  loading="lazy"
                   onError={(e) => {
-                    e.currentTarget.src =
-                      "https://via.placeholder.com/160x40?text=" + client.name;
+                    e.currentTarget.closest("li").style.display = "none";
+                  }}
+                  style={{
+                    maxHeight: 56,
+                    maxWidth: "85%",
+                    objectFit: "contain",
                   }}
                 />
               </Box>
-            ))}
-          </Box>
-        </Paper>
+              <Box
+                sx={{
+                  mt: "auto",
+                  px: 1.5,
+                  py: 1.25,
+                  bgcolor: COLORS.surface,
+                  borderTop: `1px solid ${COLORS.borderLight}`,
+                  textAlign: "center",
+                  fontFamily: FONTS.body,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: 1.4,
+                  color: COLORS.textPrimary,
+                }}
+              >
+                {c.name}
+              </Box>
+            </Box>
+          ))}
+        </Box>
 
-        {/* TRUST STATEMENT */}
         <Box
-          mt={5}
-          textAlign="center"
+          component="p"
           sx={{
-            fontSize: 13,
+            fontFamily: FONTS.body,
+            fontSize: 15,
             color: COLORS.textMuted,
+            textAlign: "center",
+            mt: 5,
+            mb: 0,
           }}
         >
-          Supporting large-scale agricultural deployments with compliance-ready
-          data, audited workflows, and execution discipline.
+          Large-scale field work with compliance-ready data and audited
+          workflows.
         </Box>
       </Container>
     </Box>
